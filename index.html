@@ -8,9 +8,7 @@
       <h1>Estados Brasileiros</h1>
       <ul id ='lista-estados'></ul>
     </body>
-</html>
-
-<script>
+    <script>
     fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome")
     .then(response => response.json())
     .then(estados => {
@@ -22,6 +20,8 @@
         })
     })
     .catch(error => {
-        console.error("Erro ao ler o arquivo:", error);
+        console.error("Erro buscar os estados:", error);
     });
 </script>
+</html>
+
