@@ -1,49 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Estados Brasileiros</title>
-  <style>
-    body { font-family: Georgia, serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-    h1 { border-bottom: 3px solid #1b7f4b; padding-bottom: .4rem; }
-    ul { list-style: none; padding: 0; }
-    li { padding: .35rem 0; border-bottom: 1px solid #ddd; }
-    li strong { display: inline-block; width: 2.5rem; color: #1b7f4b; }
-  </style>
-</head>
-<body>
-  <!-- 3: título e lista não ordenada -->
-  <h1>Estados Brasileiros</h1>
-  <ul id="lista-estados"></ul>
-
-  <script>
-    // 2: URL da API de localidades do IBGE que retorna os estados em JSON
-    const url = "https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome";
-    const lista = document.getElementById("lista-estados");
-
-    // 4: Fetch API para fazer a requisição
-    fetch(url)
-      .then(resposta => {
-        if (!resposta.ok) {
-          throw new Error("Erro HTTP " + resposta.status);
-        }
-        //5: converter a resposta para JSON
-        return resposta.json();
-      })
-      .then(estados => {
-        //6: percorrer a lista de estados
-        estados.forEach(estado => {
-          //7: inserir sigla e nome na lista
-          const item = document.createElement("li");
-          item.innerHTML = `<strong>${estado.sigla}</strong> ${estado.nome}`;
-          lista.appendChild(item);
-        });
-      })
-      // 8: tratamento de erro
-      .catch(erro => {
-        console.error("Falha ao carregar os estados:", erro);
-      });
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8">
+    <title>Estados Brasileiros</title>
+  </head>
+    <body>
+      <h1>Estados Brasileiros</h1>
+      <ul id ='lista-estados'></ul>
+    </body>
 </html>
+
+<script>
+    fetch("https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome")
+    .then(response => response.json())
+    .then(estados => {
+        let lista = document.getElementById("lista-estados");
+        estados.forEach(estado => {
+            let item = document.createElement('li');
+            item.textContent = estado.nome + " (" + estado.sigla + ")";
+            lista.appendChild(item);
+        })
+    })
+    .catch(error => {
+        console.error("Erro ao ler o arquivo:", error);
+    });
+</script>
